@@ -333,3 +333,151 @@ Ariya Panel Pro
 </div>
 
 </div>
+
+<script>
+<script>
+
+const CONFIG_URL =
+"https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.txt";
+
+let configs = [];
+let currentType = "all";
+let currentConfig = "";
+
+async function getConfig(){
+
+    const result = document.getElementById("result");
+
+    result.innerHTML = "⏳ درحال دریافت...";
+
+    try{
+
+        const res = await fetch(CONFIG_URL);
+
+        const txt = await res.text();
+
+        configs = txt
+            .split("\n")
+            .map(x=>x.trim())
+            .filter(x=>x.length>5);
+
+        showConfigs();
+
+    }catch(e){
+
+        result.innerHTML = "❌ خطا در دریافت کانفیگ";
+
+    }
+
+}
+
+function changeType(type,btn){
+
+    currentType = type;
+
+    document
+    .querySelectorAll(".tab")
+    .forEach(t=>t.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    showConfigs();
+
+}
+
+function showConfigs(){
+
+    const result =
+    document.getElementById("result");
+
+    result.innerHTML = "";
+
+    let list = configs;
+
+    if(currentType!="all"){
+
+        list = configs.filter(c=>
+            c.startsWith(currentType+"://"));
+
+    }
+
+    if(list.length==0){
+
+        result.innerHTML =
+        "هیچ کانفیگی پیدا نشد";
+
+        return;
+
+    }
+
+    currentConfig = list[0];
+
+    list.slice(0,20).forEach(c=>{
+
+        result.innerHTML +=
+
+`<div style="padding:12px;border-bottom:1px solid #333">
+
+${c}
+
+</div>`;
+
+    });
+
+}
+
+function copyConfig(){
+
+    if(currentConfig==""){
+
+        alert("ابتدا کانفیگ دریافت کن");
+
+        return;
+
+    }
+
+    navigator.clipboard.writeText(currentConfig);
+
+    alert("✅ اولین کانفیگ کپی شد");
+
+      }function animate(){
+
+ctx.clearRect(0,0,w,h);
+
+for(const p of particles){
+
+ctx.beginPath();
+
+ctx.fillStyle="rgba(120,220,255,.9)";
+
+ctx.shadowBlur=12;
+
+ctx.shadowColor="#44d7ff";
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+if(p.x<0)p.x=w;
+if(p.x>w)p.x=0;
+if(p.y<0)p.y=h;
+if(p.y>h)p.y=0;
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+
+</html>
+  
