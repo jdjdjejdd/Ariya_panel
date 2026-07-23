@@ -2,58 +2,190 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Ariya Panel</title>
 
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma;
+}
+
 body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
 background:#08111f;
 color:white;
-font-family:tahoma;
+}
+
+/* پس زمینه */
+
+body::before{
+content:"";
+position:fixed;
+width:900px;
+height:900px;
+background:radial-gradient(circle,#00bfff55,transparent 70%);
+animation:move 12s linear infinite;
+}
+
+@keyframes move{
+0%{transform:translate(-40%,-40%);}
+50%{transform:translate(30%,20%);}
+100%{transform:translate(-40%,-40%);}
+}
+
+/* کارت */
+
+.panel{
+
+position:relative;
+z-index:2;
+
+width:340px;
+
+padding:30px;
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(18px);
+
+border-radius:25px;
+
 text-align:center;
-padding:20px;
+
+box-shadow:0 0 40px #00bfff55;
+
+animation:fade 1s;
+
 }
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+h1{
+
+font-size:42px;
+
+margin-bottom:10px;
+
+}
+
+p{
+
+opacity:.8;
+
+margin-bottom:25px;
+
+}
+
 button{
-background:#00bfff;
-color:white;
+
+width:100%;
+
+padding:18px;
+
+font-size:20px;
+
 border:none;
-padding:12px 20px;
-border-radius:12px;
-font-size:18px;
+
+border-radius:15px;
+
+background:#00bfff;
+
+color:white;
+
 cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 0 25px #00bfff;
+
 }
-pre{
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 40px #00d5ff;
+
+}
+
+.result{
+
+margin-top:25px;
+
+padding:15px;
+
+border-radius:15px;
+
 background:#111;
-padding:10px;
-border-radius:10px;
-text-align:left;
-overflow:auto;
-max-height:400px;
+
+min-height:60px;
+
+word-break:break-word;
+
 }
+
 </style>
 
 </head>
+
 <body>
+
+<div class="panel">
 
 <h1>💙 Ariya Panel</h1>
 
-<button onclick="loadConfigs()">
+<p>دریافت سریع کانفیگ</p>
+
+<button onclick="getConfig()">
 دریافت کانفیگ
 </button>
 
-<pre id="out">
+<div class="result" id="result">
 هنوز چیزی دریافت نشده...
-</pre>
+</div>
+
+</div>
 
 <script>
 
-async function loadConfigs(){
+function getConfig(){
 
-const url="https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/all_extracted_configs.txt";
+document.getElementById("result").innerHTML="⏳ در حال دریافت...";
 
-const text=await fetch(url).then(r=>r.text());
+setTimeout(()=>{
 
-document.getElementById("out").textContent=text;
+document.getElementById("result").innerHTML="🚀 اینجا بعداً کانفیگ واقعی نمایش داده می‌شود.";
+
+},1500);
 
 }
 
