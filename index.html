@@ -170,7 +170,30 @@ async function getConfig(){
 
         firstConfig = list[0];
 
-        result.innerHTML = firstConfig;
+        result.innerHTML = "";
+
+list.slice(0,20).forEach(config=>{
+
+let type="🔹";
+
+if(config.startsWith("vless://")) type="🟢 VLESS";
+else if(config.startsWith("vmess://")) type="🔵 VMESS";
+else if(config.startsWith("trojan://")) type="🟣 TROJAN";
+else if(config.startsWith("ss://")) type="🟠 SHADOWSOCKS";
+
+result.innerHTML += `
+<div class="card">
+<b>${type}</b>
+<br><br>
+<textarea readonly>${config}</textarea>
+<br>
+<button onclick="navigator.clipboard.writeText(\`${config}\`)">
+📋 کپی
+</button>
+</div>
+`;
+
+});
 
     }
 
