@@ -464,7 +464,83 @@ requestAnimationFrame(animate);
 animate();
 
 </script>
+const SUB_URL = "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.txt";
 
+let firstConfig = "";
+
+async function getConfig() {
+
+    const result = document.getElementById("result");
+
+    result.innerHTML = "⏳ درحال دریافت کانفیگ...";
+
+    try {
+
+        const response = await fetch(SUB_URL);
+
+        const text = await response.text();
+
+        const configs = text
+            .split("\n")
+            .map(i => i.trim())
+            .filter(i => i !== "");
+
+        if(configs.length === 0){
+            result.innerHTML = "❌ کانفیگی پیدا نشد";
+            return;
+        }
+
+        firstConfig = configs[0];
+
+        result.innerHTML =
+        "✅ تعداد کانفیگ‌ها: " +
+        configs.length +
+        "<br><br>" +
+        firstConfig;
+
+    } catch(e){
+
+        result.innerHTML = "❌ خطا در دریافت کانفیگ";
+
+    }
+
+}function copyFirstConfig() {
+
+    if(firstConfig === ""){
+
+        alert("❌ هنوز کانفیگی دریافت نشده");
+
+        return;
+
+    }
+
+    navigator.clipboard.writeText(firstConfig)
+    .then(()=>{
+
+        alert("✅ اولین کانفیگ کپی شد");
+
+    })
+    .catch(()=>{
+
+        alert("❌ خطا در کپی");
+
+    });
+
+}/* اتصال دکمه‌ها */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    const buttons=document.querySelectorAll("button");
+
+    if(buttons.length>=2){
+
+        buttons[0].onclick=getConfig;
+
+        buttons[1].onclick=copyFirstConfig;
+
+    }
+
+});
 </body>
 
 </html>
