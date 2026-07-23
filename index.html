@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>Ariya Panel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Ariya Panel Pro</title>
 
 <style>
 
@@ -13,65 +13,89 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
+font-family:tahoma;
 }
 
-body{
+html,body{
+
+width:100%;
+height:100%;
 overflow:hidden;
-font-family:tahoma;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-background:#071321;
+
+background:#06111d;
+
 color:white;
+
 }
 
 /* پس زمینه */
 
-.bg{
+body{
 
-position:fixed;
-width:100%;
-height:100%;
-background:
-radial-gradient(circle at top,#0aa7ff33,transparent 60%),
-radial-gradient(circle at bottom,#0066ff22,transparent 60%),
-linear-gradient(135deg,#071321,#081b2d,#04101c);
+display:flex;
 
-overflow:hidden;
+justify-content:center;
+
+align-items:center;
 
 }
 
-/* موج نور */
+/* نور */
+
+.bg{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+background:
+linear-gradient(135deg,#04101c,#071b2c,#08101b);
+
+}
 
 .wave{
 
 position:absolute;
+
 width:180%;
+
 height:180%;
+
 left:-40%;
+
 top:-40%;
 
 background:
-conic-gradient(
-from 0deg,
-transparent,
-rgba(0,183,255,.15),
-transparent,
-rgba(0,140,255,.15),
-transparent);
 
-animation:spin 18s linear infinite;
+conic-gradient(
+
+transparent,
+
+rgba(0,180,255,.15),
+
+transparent,
+
+rgba(0,120,255,.10),
+
+transparent
+
+);
 
 filter:blur(80px);
+
+animation:spin 18s linear infinite;
 
 }
 
 .wave:nth-child(2){
 
-animation-duration:25s;
+animation-duration:30s;
+
 animation-direction:reverse;
-opacity:.5;
+
+opacity:.6;
 
 }
 
@@ -79,7 +103,7 @@ opacity:.5;
 
 from{
 
-transform:rotate(0deg);
+transform:rotate(0);
 
 }
 
@@ -96,39 +120,40 @@ transform:rotate(360deg);
 #particles{
 
 position:absolute;
-width:100%;
-height:100%;
+
+inset:0;
 
 }
 
-/* پنل */
+/* کارت */
 
 .panel{
 
 position:relative;
 
-width:90%;
+width:92%;
+
 max-width:430px;
 
 padding:35px;
 
-border-radius:30px;
+border-radius:28px;
 
 background:rgba(255,255,255,.07);
 
 backdrop-filter:blur(20px);
 
-border:1px solid rgba(255,255,255,.18);
+border:1px solid rgba(255,255,255,.15);
 
 box-shadow:
 
-0 0 60px rgba(0,170,255,.20),
+0 0 60px rgba(0,180,255,.18),
 
-inset 0 0 30px rgba(255,255,255,.04);
-
-animation:show 1s ease;
+inset 0 0 25px rgba(255,255,255,.05);
 
 z-index:10;
+
+animation:show 1s;
 
 }
 
@@ -137,6 +162,7 @@ z-index:10;
 from{
 
 opacity:0;
+
 transform:translateY(40px) scale(.9);
 
 }
@@ -144,31 +170,38 @@ transform:translateY(40px) scale(.9);
 to{
 
 opacity:1;
-transform:translateY(0) scale(1);
+
+transform:none;
 
 }
 
 }
 
-h1{
-
-text-align:center;
+.logo{
 
 font-size:55px;
 
-margin-bottom:10px;
+text-align:center;
 
 }
 
-.subtitle{
+.title{
+
+font-size:34px;
 
 text-align:center;
 
-opacity:.75;
+margin-top:8px;
 
-margin-bottom:30px;
+}
 
-font-size:18px;
+.sub{
+
+text-align:center;
+
+opacity:.7;
+
+margin:15px 0 30px;
 
 }
 
@@ -182,21 +215,17 @@ border:none;
 
 border-radius:18px;
 
-font-size:28px;
+font-size:22px;
 
 cursor:pointer;
 
-background:#10bfff;
-
 color:white;
 
-transition:.35s;
+background:#0aaeff;
 
-box-shadow:
+box-shadow:0 0 25px #0aaeff;
 
-0 0 30px #10bfff;
-
-animation:glow 2s infinite;
+transition:.3s;
 
 }
 
@@ -204,25 +233,9 @@ button:hover{
 
 transform:scale(1.03);
 
-}
-
-@keyframes glow{
-
-0%,100%{
-
-box-shadow:0 0 20px #10bfff;
-
-}
-
-50%{
-
 box-shadow:
 
-0 0 45px #10bfff,
-
-0 0 90px #10bfff;
-
-}
+0 0 40px #0aaeff;
 
 }
 
@@ -230,16 +243,228 @@ box-shadow:
 
 margin-top:25px;
 
-background:#111;
-
 padding:18px;
+
+background:#101010;
 
 border-radius:15px;
 
-font-size:18px;
+min-height:70px;
 
+white-space:pre-wrap;
+
+word-break:break-word;
+
+font-size:15px;
+
+overflow:auto;
+
+max-height:250px;
+
+}@keyframes glow{
+0%,100%{
+box-shadow:0 0 25px #0aaeff;
+}
+50%{
+box-shadow:0 0 60px #0aaeff,0 0 100px #0aaeff;
+}
+}
+
+button{
+animation:glow 2.5s infinite;
+}
+
+.copy{
+margin-top:12px;
+background:#00d084;
+box-shadow:0 0 20px #00d084;
+}
+
+.copy:hover{
+box-shadow:0 0 40px #00d084;
+}
+
+footer{
+margin-top:25px;
 text-align:center;
+opacity:.6;
+font-size:13px;
+}
 
-min-height:65px;
+</style>
+
+</head>
+
+<body>
+
+<div class="bg">
+
+<div class="wave"></div>
+
+<div class="wave"></div>
+
+<canvas id="particles"></canvas>
+
+</div>
+
+<div class="panel">
+
+<div class="logo">
+💙
+</div>
+
+<div class="title">
+Ariya Panel
+</div>
+
+<div class="sub">
+دریافت سریع کانفیگ‌های عمومی
+</div>
+
+<button onclick="loadConfigs()">
+🚀 دریافت کانفیگ
+</button>
+
+<button class="copy" onclick="copyConfig()">
+📋 کپی اولین کانفیگ
+</button>
+
+<div class="result" id="result">
+
+هنوز کانفیگی دریافت نشده...
+
+</div>
+
+<footer>
+
+Ariya Panel Pro
+
+</footer>
+
+</div>
+
+<script>
+
+let configs=[];
+
+async function loadConfigs(){
+
+document.getElementById("result").innerHTML="⏳ در حال دریافت...";
+
+const url="https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/all_extracted_configs.txt";
+
+try{
+
+const text=await fetch(url).then(r=>r.text());
+
+configs=text
+.split("\n")
+.filter(x=>x.startsWith("vless://"));
+
+document.getElementById("result").innerHTML=
+
+configs.slice(0,5).join("\n\n");
+
+}catch(e){
+
+document.getElementById("result").innerHTML=
+
+"❌ خطا در دریافت کانفیگ";
 
 }
+
+  }function copyConfig(){
+
+if(configs.length==0){
+
+alert("اول کانفیگ دریافت کن");
+
+return;
+
+}
+
+navigator.clipboard.writeText(configs[0]);
+
+alert("✅ اولین کانفیگ کپی شد");
+
+}
+
+/* ذرات نور */
+
+const canvas=document.getElementById("particles");
+
+const ctx=canvas.getContext("2d");
+
+let w,h;
+
+function resize(){
+
+w=canvas.width=innerWidth;
+
+h=canvas.height=innerHeight;
+
+}
+
+addEventListener("resize",resize);
+
+resize();
+
+const stars=[];
+
+for(let i=0;i<120;i++){
+
+stars.push({
+
+x:Math.random()*w,
+
+y:Math.random()*h,
+
+r:Math.random()*2+0.5,
+
+vx:(Math.random()-0.5)*0.3,
+
+vy:(Math.random()-0.5)*0.3
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,w,h);
+
+ctx.fillStyle="#66d9ff";
+
+for(const s of stars){
+
+ctx.beginPath();
+
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+ctx.fill();
+
+s.x+=s.vx;
+
+s.y+=s.vy;
+
+if(s.x<0)s.x=w;
+
+if(s.x>w)s.x=0;
+
+if(s.y<0)s.y=h;
+
+if(s.y>h)s.y=0;
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+
+</html>
