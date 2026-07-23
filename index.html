@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>Ariya Panel Pro</title>
 
 <style>
@@ -17,278 +15,89 @@ font-family:tahoma;
 }
 
 html,body{
-
 width:100%;
 height:100%;
 overflow:hidden;
-
-background:#06111d;
-
-color:white;
-
+background:#071727;
 }
 
-/* پس زمینه */
-
-body{
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-}
-
-/* نور */
-
-.bg{
-
+canvas{
 position:fixed;
-
-inset:0;
-
-overflow:hidden;
-
-background:
-linear-gradient(135deg,#04101c,#071b2c,#08101b);
-
+left:0;
+top:0;
+width:100%;
+height:100%;
+z-index:0;
 }
-
-.wave{
-
-position:absolute;
-
-width:180%;
-
-height:180%;
-
-left:-40%;
-
-top:-40%;
-
-background:
-
-conic-gradient(
-
-transparent,
-
-rgba(0,180,255,.15),
-
-transparent,
-
-rgba(0,120,255,.10),
-
-transparent
-
-);
-
-filter:blur(80px);
-
-animation:spin 18s linear infinite;
-
-}
-
-.wave:nth-child(2){
-
-animation-duration:30s;
-
-animation-direction:reverse;
-
-opacity:.6;
-
-}
-
-@keyframes spin{
-
-from{
-
-transform:rotate(0);
-
-}
-
-to{
-
-transform:rotate(360deg);
-
-}
-
-}
-
-/* ذرات */
-
-#particles{
-
-position:absolute;
-
-inset:0;
-
-}
-
-/* کارت */
 
 .panel{
-
-position:relative;
-
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
 width:92%;
-
-max-width:430px;
-
-padding:35px;
-
-border-radius:28px;
-
-background:rgba(255,255,255,.07);
-
-backdrop-filter:blur(20px);
-
+max-width:650px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
 border:1px solid rgba(255,255,255,.15);
-
-box-shadow:
-
-0 0 60px rgba(0,180,255,.18),
-
-inset 0 0 25px rgba(255,255,255,.05);
-
-z-index:10;
-
-animation:show 1s;
-
+border-radius:35px;
+padding:35px;
+z-index:2;
+box-shadow:0 0 40px rgba(0,180,255,.25);
 }
 
-@keyframes show{
-
-from{
-
-opacity:0;
-
-transform:translateY(40px) scale(.9);
-
-}
-
-to{
-
-opacity:1;
-
-transform:none;
-
-}
-
-}
-
-.logo{
-
-font-size:55px;
-
+h1{
+color:white;
 text-align:center;
-
-}
-
-.title{
-
-font-size:34px;
-
-text-align:center;
-
-margin-top:8px;
-
+font-size:58px;
+margin-bottom:10px;
 }
 
 .sub{
-
 text-align:center;
-
-opacity:.7;
-
-margin:15px 0 30px;
-
-}
-
-button{
-
-width:100%;
-
-padding:18px;
-
-border:none;
-
-border-radius:18px;
-
+color:#d8d8d8;
 font-size:22px;
-
-cursor:pointer;
-
-color:white;
-
-background:#0aaeff;
-
-box-shadow:0 0 25px #0aaeff;
-
-transition:.3s;
-
-}
-
-button:hover{
-
-transform:scale(1.03);
-
-box-shadow:
-
-0 0 40px #0aaeff;
-
-}
-
-.result{
-
-margin-top:25px;
-
-padding:18px;
-
-background:#101010;
-
-border-radius:15px;
-
-min-height:70px;
-
-white-space:pre-wrap;
-
-word-break:break-word;
-
-font-size:15px;
-
-overflow:auto;
-
-max-height:250px;
-
-}@keyframes glow{
-0%,100%{
-box-shadow:0 0 25px #0aaeff;
-}
-50%{
-box-shadow:0 0 60px #0aaeff,0 0 100px #0aaeff;
-}
+margin-bottom:35px;
 }
 
 button{
-animation:glow 2.5s infinite;
+width:100%;
+height:85px;
+border:none;
+border-radius:22px;
+font-size:34px;
+cursor:pointer;
+margin-top:18px;
+transition:.3s;
 }
 
-.copy{
-margin-top:12px;
-background:#00d084;
-box-shadow:0 0 20px #00d084;
+#getBtn{
+background:#18b6f2;
+color:white;
+box-shadow:0 0 25px #18b6f2;
 }
 
-.copy:hover{
-box-shadow:0 0 40px #00d084;
+#copyBtn{
+background:#10d37d;
+color:white;
 }
 
-footer{
+#result{
+margin-top:25px;
+background:#111;
+color:white;
+border-radius:18px;
+padding:25px;
+font-size:20px;
+word-break:break-word;
+min-height:120px;
+}
+
+.footer{
 margin-top:25px;
 text-align:center;
-opacity:.6;
-font-size:13px;
+color:#aaa;
+font-size:20px;
 }
 
 </style>
@@ -297,250 +106,168 @@ font-size:13px;
 
 <body>
 
-<div class="bg">
-
-<div class="wave"></div>
-
-<div class="wave"></div>
-
-<canvas id="particles"></canvas>
-
-</div>
+<canvas id="bg"></canvas>
 
 <div class="panel">
 
-<div class="logo">
-💙
-</div>
-
-<div class="title">
-Ariya Panel
-</div>
+<h1>💙 Ariya Panel</h1>
 
 <div class="sub">
 دریافت سریع کانفیگ‌های عمومی
 </div>
 
-<button onclick="loadConfigs()">
+<button id="getBtn">
 🚀 دریافت کانفیگ
 </button>
 
-<button class="copy" onclick="copyConfig()">
+<button id="copyBtn">
 📋 کپی اولین کانفیگ
 </button>
 
-<div class="result" id="result">
-
+<div id="result">
 هنوز کانفیگی دریافت نشده...
-
 </div>
 
-<footer>
-
+<div class="footer">
 Ariya Panel Pro
-
-</footer>
+</div>
 
 </div>
 
 <script>
+const CONFIG_URL =
+"https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.txt";
 
-let configs=[];
+let firstConfig = "";
 
-async function loadConfigs(){
+const result = document.getElementById("result");
 
-document.getElementById("result").innerHTML="⏳ در حال دریافت...";
+async function getConfig(){
 
-const url="https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/all_extracted_configs.txt";
+    result.innerHTML = "⏳ در حال دریافت کانفیگ...";
 
-try{
+    try{
 
-const text=await fetch(url).then(r=>r.text());
+        const res = await fetch(CONFIG_URL);
 
-configs=text
-.split("\n")
-.filter(x=>x.startsWith("vless://"));
+        if(!res.ok)
+            throw new Error();
 
-document.getElementById("result").innerHTML=
+        const text = await res.text();
 
-configs.slice(0,5).join("\n\n");
+        const list = text
+            .split("\n")
+            .map(x=>x.trim())
+            .filter(x=>x.length>5);
 
-}catch(e){
+        if(list.length===0){
 
-document.getElementById("result").innerHTML=
+            result.innerHTML="❌ کانفیگی پیدا نشد";
 
-"❌ خطا در دریافت کانفیگ";
+            return;
+
+        }
+
+        firstConfig = list[0];
+
+        result.innerHTML = firstConfig;
+
+    }
+
+    catch(e){
+
+        result.innerHTML =
+        "❌ خطا در دریافت کانفیگ";
+
+    }
 
 }
 
-  }function copyConfig(){
+function copyFirstConfig(){
 
-if(configs.length==0){
+    if(firstConfig===""){
 
-alert("اول کانفیگ دریافت کن");
+        alert("ابتدا کانفیگ دریافت کن");
 
-return;
+        return;
 
-}
+    }
 
-navigator.clipboard.writeText(configs[0]);
+    navigator.clipboard.writeText(firstConfig);
 
-alert("✅ اولین کانفیگ کپی شد");
+    alert("✅ اولین کانفیگ کپی شد");
 
-}
+}/* اتصال دکمه‌ها */
+
+document.getElementById("getBtn").addEventListener("click", getConfig);
+
+document.getElementById("copyBtn").addEventListener("click", copyFirstConfig);
 
 /* ذرات نور */
 
-const canvas=document.getElementById("particles");
-
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
 
 let w,h;
 
 function resize(){
 
-w=canvas.width=innerWidth;
-
-h=canvas.height=innerHeight;
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
 
 }
 
-addEventListener("resize",resize);
+window.addEventListener("resize",resize);
 
 resize();
 
-const stars=[];
+const particles=[];
 
-for(let i=0;i<120;i++){
+for(let i=0;i<140;i++){
 
-stars.push({
+    particles.push({
 
-x:Math.random()*w,
+        x:Math.random()*w,
+        y:Math.random()*h,
+        r:Math.random()*2+1,
+        dx:(Math.random()-0.5)*0.4,
+        dy:(Math.random()-0.5)*0.4
 
-y:Math.random()*h,
-
-r:Math.random()*2+0.5,
-
-vx:(Math.random()-0.5)*0.3,
-
-vy:(Math.random()-0.5)*0.3
-
-});
+    });
 
 }
 
 function animate(){
 
-ctx.clearRect(0,0,w,h);
+    ctx.clearRect(0,0,w,h);
 
-ctx.fillStyle="#66d9ff";
+    for(const p of particles){
 
-for(const s of stars){
+        ctx.beginPath();
 
-ctx.beginPath();
+        ctx.fillStyle="rgba(80,200,255,.9)";
 
-ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
 
-ctx.fill();
+        ctx.fill();
 
-s.x+=s.vx;
+        p.x+=p.dx;
+        p.y+=p.dy;
 
-s.y+=s.vy;
+        if(p.x<0)p.x=w;
+        if(p.x>w)p.x=0;
+        if(p.y<0)p.y=h;
+        if(p.y>h)p.y=0;
 
-if(s.x<0)s.x=w;
+    }
 
-if(s.x>w)s.x=0;
-
-if(s.y<0)s.y=h;
-
-if(s.y>h)s.y=0;
-
-}
-
-requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
 
 }
 
 animate();
 
 </script>
-const SUB_URL = "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.txt";
 
-let firstConfig = "";
-
-async function getConfig() {
-
-    const result = document.getElementById("result");
-
-    result.innerHTML = "⏳ درحال دریافت کانفیگ...";
-
-    try {
-
-        const response = await fetch(SUB_URL);
-
-        const text = await response.text();
-
-        const configs = text
-            .split("\n")
-            .map(i => i.trim())
-            .filter(i => i !== "");
-
-        if(configs.length === 0){
-            result.innerHTML = "❌ کانفیگی پیدا نشد";
-            return;
-        }
-
-        firstConfig = configs[0];
-
-        result.innerHTML =
-        "✅ تعداد کانفیگ‌ها: " +
-        configs.length +
-        "<br><br>" +
-        firstConfig;
-
-    } catch(e){
-
-        result.innerHTML = "❌ خطا در دریافت کانفیگ";
-
-    }
-
-}function copyFirstConfig() {
-
-    if(firstConfig === ""){
-
-        alert("❌ هنوز کانفیگی دریافت نشده");
-
-        return;
-
-    }
-
-    navigator.clipboard.writeText(firstConfig)
-    .then(()=>{
-
-        alert("✅ اولین کانفیگ کپی شد");
-
-    })
-    .catch(()=>{
-
-        alert("❌ خطا در کپی");
-
-    });
-
-}/* اتصال دکمه‌ها */
-
-document.addEventListener("DOMContentLoaded",()=>{
-
-    const buttons=document.querySelectorAll("button");
-
-    if(buttons.length>=2){
-
-        buttons[0].onclick=getConfig;
-
-        buttons[1].onclick=copyFirstConfig;
-
-    }
-
-});
 </body>
-
 </html>
