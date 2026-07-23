@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 <title>Ariya Panel</title>
 
@@ -12,78 +13,138 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:tahoma;
 }
 
 body{
+overflow:hidden;
+font-family:tahoma;
 height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-overflow:hidden;
-background:#08111f;
+background:#071321;
 color:white;
 }
 
 /* پس زمینه */
 
-body::before{
-content:"";
+.bg{
+
 position:fixed;
-width:900px;
-height:900px;
-background:radial-gradient(circle,#00bfff55,transparent 70%);
-animation:move 12s linear infinite;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#0aa7ff33,transparent 60%),
+radial-gradient(circle at bottom,#0066ff22,transparent 60%),
+linear-gradient(135deg,#071321,#081b2d,#04101c);
+
+overflow:hidden;
+
 }
 
-@keyframes move{
-0%{transform:translate(-40%,-40%);}
-50%{transform:translate(30%,20%);}
-100%{transform:translate(-40%,-40%);}
+/* موج نور */
+
+.wave{
+
+position:absolute;
+width:180%;
+height:180%;
+left:-40%;
+top:-40%;
+
+background:
+conic-gradient(
+from 0deg,
+transparent,
+rgba(0,183,255,.15),
+transparent,
+rgba(0,140,255,.15),
+transparent);
+
+animation:spin 18s linear infinite;
+
+filter:blur(80px);
+
 }
 
-/* کارت */
+.wave:nth-child(2){
+
+animation-duration:25s;
+animation-direction:reverse;
+opacity:.5;
+
+}
+
+@keyframes spin{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/* ذرات */
+
+#particles{
+
+position:absolute;
+width:100%;
+height:100%;
+
+}
+
+/* پنل */
 
 .panel{
 
 position:relative;
-z-index:2;
 
-width:340px;
+width:90%;
+max-width:430px;
 
-padding:30px;
+padding:35px;
 
-background:rgba(255,255,255,.08);
+border-radius:30px;
 
-border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.07);
 
-backdrop-filter:blur(18px);
+backdrop-filter:blur(20px);
 
-border-radius:25px;
+border:1px solid rgba(255,255,255,.18);
 
-text-align:center;
+box-shadow:
 
-box-shadow:0 0 40px #00bfff55;
+0 0 60px rgba(0,170,255,.20),
 
-animation:fade 1s;
+inset 0 0 30px rgba(255,255,255,.04);
+
+animation:show 1s ease;
+
+z-index:10;
 
 }
 
-@keyframes fade{
+@keyframes show{
 
 from{
 
 opacity:0;
-
-transform:translateY(30px);
+transform:translateY(40px) scale(.9);
 
 }
 
 to{
 
 opacity:1;
-
-transform:none;
+transform:translateY(0) scale(1);
 
 }
 
@@ -91,17 +152,23 @@ transform:none;
 
 h1{
 
-font-size:42px;
+text-align:center;
+
+font-size:55px;
 
 margin-bottom:10px;
 
 }
 
-p{
+.subtitle{
 
-opacity:.8;
+text-align:center;
 
-margin-bottom:25px;
+opacity:.75;
+
+margin-bottom:30px;
+
+font-size:18px;
 
 }
 
@@ -111,29 +178,51 @@ width:100%;
 
 padding:18px;
 
-font-size:20px;
-
 border:none;
 
-border-radius:15px;
+border-radius:18px;
 
-background:#00bfff;
-
-color:white;
+font-size:28px;
 
 cursor:pointer;
 
-transition:.3s;
+background:#10bfff;
 
-box-shadow:0 0 25px #00bfff;
+color:white;
+
+transition:.35s;
+
+box-shadow:
+
+0 0 30px #10bfff;
+
+animation:glow 2s infinite;
 
 }
 
 button:hover{
 
-transform:scale(1.05);
+transform:scale(1.03);
 
-box-shadow:0 0 40px #00d5ff;
+}
+
+@keyframes glow{
+
+0%,100%{
+
+box-shadow:0 0 20px #10bfff;
+
+}
+
+50%{
+
+box-shadow:
+
+0 0 45px #10bfff,
+
+0 0 90px #10bfff;
+
+}
 
 }
 
@@ -141,55 +230,16 @@ box-shadow:0 0 40px #00d5ff;
 
 margin-top:25px;
 
-padding:15px;
+background:#111;
+
+padding:18px;
 
 border-radius:15px;
 
-background:#111;
+font-size:18px;
 
-min-height:60px;
+text-align:center;
 
-word-break:break-word;
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="panel">
-
-<h1>💙 Ariya Panel</h1>
-
-<p>دریافت سریع کانفیگ</p>
-
-<button onclick="getConfig()">
-دریافت کانفیگ
-</button>
-
-<div class="result" id="result">
-هنوز چیزی دریافت نشده...
-</div>
-
-</div>
-
-<script>
-
-function getConfig(){
-
-document.getElementById("result").innerHTML="⏳ در حال دریافت...";
-
-setTimeout(()=>{
-
-document.getElementById("result").innerHTML="🚀 اینجا بعداً کانفیگ واقعی نمایش داده می‌شود.";
-
-},1500);
+min-height:65px;
 
 }
-
-</script>
-
-</body>
-</html>
