@@ -334,7 +334,7 @@ Ariya Panel Pro
 
 </div>
 
-<script>
+
 <script>
 
 const CONFIG_URL =
@@ -439,39 +439,6 @@ function copyConfig(){
     navigator.clipboard.writeText(currentConfig);
 
     alert("✅ اولین کانفیگ کپی شد");
-
-      }function animate(){
-
-ctx.clearRect(0,0,w,h);
-
-for(const p of particles){
-
-ctx.beginPath();
-
-ctx.fillStyle="rgba(120,220,255,.9)";
-
-ctx.shadowBlur=12;
-
-ctx.shadowColor="#44d7ff";
-
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-
-ctx.fill();
-
-p.x+=p.dx;
-
-p.y+=p.dy;
-
-if(p.x<0)p.x=w;
-if(p.x>w)p.x=0;
-if(p.y<0)p.y=h;
-if(p.y>h)p.y=0;
-
-}
-
-requestAnimationFrame(animate);
-
-}
 
 animate();
 
